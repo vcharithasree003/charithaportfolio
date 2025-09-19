@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V Charithasree | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    body {
+      background: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.dark {
+      background: #111;
+      color: #eee;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background Image */
+    .bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('your-background-photo.jpg') no-repeat center center/cover;
+      filter: blur(8px) brightness(0.6);
+      z-index: -1;
+    }
+
+    body.dark .bg-image {
+      filter: blur(8px) brightness(0.4);
+    }
+
+    /* Foreground Intro */
+    .intro {
+      position: relative;
+      text-align: center;
+      color: white;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    .intro h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* Profile Picture */
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      animation: zoomInOut 6s ease-in-out infinite;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      z-index: 100;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    body.dark nav a {
+      color: #eee;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .toggle-btn {
+      background: #ffd700;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: white;
+      color: #2575fc;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 20px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* ===== PROJECT CARDS ===== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    body.dark .card {
+      background: #222;
+      color: #eee;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .skill {
+      background: #2575fc;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .skill:hover {
+      background: #6a11cb;
+      transform: scale(1.1);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #222;
+      color: white;
+      margin-top: 60px;
+    }
+
+    body.dark footer {
+      background: #000;
+      color: #bbb;
+    }
+
+    footer a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoomInOut {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Background Image -->
+    <div class="bg-image"></div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle-btn" onclick="toggleDark()">🌙 Dark</button>
+    </nav>
+
+    <!-- Foreground Intro -->
+    <div class="intro">
+      <img src="C:\Users\Gokul\OneDrive\Pictures\Screenshots\Screenshot 2025-09-19 160528.png" alt="V Charithasree" class="profile-pic">
+      <h1>Hi, I'm V Charithasree</h1>
+      <p>Final Year CSE (AIML B) Student | Developer | Research Enthusiast</p>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align:center; max-width: 700px; margin:auto;">
+      I'm a 4th year Computer Science student (CSE AIML B, 2024–2025 batch) passionate about full-stack development, game development, and AI-driven solutions.  
+      I enjoy building interactive experiences and exploring cutting-edge technologies in privacy and security for healthcare data.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Unity 3D Fantasy World</h3>
+        <p>Developed a fantasy/cartoonish game environment with AI-driven creatures, dialogue systems, teleportation, and interactive UI elements like health bars and quest tracking.</p>
+      </div>
+      <div class="card">
+        <h3>Internship at AtPar UI Technologies</h3>
+        <p>Worked as a full-stack web development intern, contributing to real-world projects, UI design, and backend integration.</p>
+      </div>
+      <div class="card">
+        <h3>FBP Project</h3>
+        <p>Implemented the <strong>Feedback Based Project (FBP)</strong> as part of coursework, focusing on algorithm design, performance evaluation, and real-world applications.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research Interests</h2>
+    <p style="text-align:center; max-width: 700px; margin:auto;">
+      I’m deeply interested in <strong>privacy and security in healthcare data</strong>, focusing on:  
+      - Blockchain for secure big data sharing  
+      - Privacy-preserving machine learning  
+      - De-identification techniques  
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">Node.js</div>
+      <div class="skill">Python</div>
+      <div class="skill">Unity 3D</div>
+      <div class="skill">SQL</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p style="text-align:center;">Reach out via email: 
+      <a href="mailto:charithasree486@gmail.com">charithasree486@gmail.com</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 V Charithasree. Built with ❤️</p>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+      const btn = document.querySelector(".toggle-btn");
+      if (document.body.classList.contains("dark")) {
+        btn.textContent = "☀️ Light";
+      } else {
+        btn.textContent = "🌙 Dark";
+      }
+    }
+
+    // Scroll animations
+    const sections = document.querySelectorAll("section");
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < trigger) sec.classList.add("show");
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
